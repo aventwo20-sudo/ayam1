@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lintasan dan Sirkuit Hamilton</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside>
+    <h1>Lintasan &amp; Sirkuit Hamilton</h1>
+    <p class="redup">Studi kasus: rute wisata antarkota di Pulau Jawa</p>
+
+    <div id="isi">
+    <section class="kartu">
+      <div class="judul">Kontrol peta &amp; graf</div>
+      <label class="cek"><input type="checkbox" id="cBobot" checked> Bobot (km)</label>
+      <label class="cek"><input type="checkbox" id="cNama" checked> Nama kota</label>
+      <label class="cek"><input type="checkbox" id="cSisi" checked> Semua jalur</label>
+      <label class="cek"><input type="checkbox" id="cRute" checked> Rute Hamilton</label>
+    </section>
+
+    <section class="kartu">
+      <div class="antara"><span class="judul">Demo lintasan</span><span class="redup" id="langkahInfo"></span></div>
+      <div class="baris">
+        <button id="putar" class="utama">Putar</button>
+        <button id="langkah">Langkah</button>
+        <button id="ulang">Ulang</button>
+      </div>
+      <label class="baris redup">Kecepatan <input type="range" id="cepat" min="1" max="10" value="5"></label>
+    </section>
+
+    <section class="kartu">
+      <div class="judul">Jenis rute</div>
+      <div class="baris">
+        <button id="mLintasan" class="utama">Lintasan</button>
+        <button id="mSirkuit">Sirkuit</button>
+      </div>
+      <div id="hasil"></div>
+    </section>
+
+    <section class="kartu">
+      <div class="judul">Perbandingan alternatif rute</div>
+      <p class="redup">Klik baris untuk menampilkan di peta.</p>
+      <table>
+        <thead><tr><th>No</th><th>Total (km)</th><th>Selisih</th></tr></thead>
+        <tbody id="alternatif"></tbody>
+      </table>
+    </section>
+
+    <section class="kartu">
+      <details><summary class="judul">Simpul (kota) dan derajat</summary><div id="simpul"></div></details>
+      <details><summary class="judul">Sisi (jalur) dan bobot</summary><div id="sisi"></div></details>
+    </section>
+    <section class="kartu">
+      <details><summary class="judul">Cek jalan: jalur yang melintasi kota lain</summary>
+        <p class="redup">Hanya pengaruh bentuk jalan di peta, bukan kunjungan ke simpul.</p>
+        <ul id="lintasKota"></ul>
+      </details>
+    </section>
+    </div>
+    <p class="redup" id="status">Memuat...</p>
+  </aside>
+  <main>
+    <nav class="tab"><button id="tPeta" class="utama">Peta</button><button id="tGraf">Graf</button></nav>
+    <div id="map"></div>
+    <svg id="svgGraf" hidden></svg>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/koordinat.js"></script>
+  <script src="js/hamilton.js"></script>
+  <script src="js/peta.js"></script>
+  <script src="js/graf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
